@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+
+# Build / cache
+build/
+dist/
+*.egg-info/
+
+# Model / generated outputs
+audit_mart.json
+*.pkl
+*.joblib
+
+# SHAP / temp files
+*.npy
+
+# Python cache
+.pytest_cache/
+.mypy_cache/

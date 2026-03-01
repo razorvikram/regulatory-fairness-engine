@@ -1,0 +1,105 @@
+{
+  "metadata": {
+    "model_type": "LogisticRegression + ThresholdOptimizer",
+    "dataset_rows": 148670,
+    "test_size": 29734,
+    "generated_by": "Regulatory Fairness Engine v2.0"
+  },
+  "performance": {
+    "base_accuracy": 0.6817,
+    "fair_accuracy": 0.6552
+  },
+  "fairness_before": {
+    "equalized_odds_difference": 0.2906,
+    "fca_pass": false,
+    "selection_rate_by_group": {
+      "Female": 0.26497005988023953,
+      "Joint": 0.458455522971652,
+      "Male": 0.2832282177061434,
+      "Sex Not Available": 0.5410779696493982
+    },
+    "fpr_fnr_by_group": {
+      "FPR": {
+        "Female": 0.16418650793650794,
+        "Joint": 0.40208837772397094,
+        "Male": 0.17774589510600988,
+        "Sex Not Available": 0.4547606044056071
+      },
+      "FNR": {
+        "Female": 0.4253048780487805,
+        "Joint": 0.3052030456852792,
+        "Male": 0.4276976845784185,
+        "Sex Not Available": 0.2384937238493724
+      }
+    }
+  },
+  "fairness_after": {
+    "equalized_odds_difference": 0.0183,
+    "fca_pass": true,
+    "selection_rate_by_group": {
+      "Female": 0.41897455089820357,
+      "Joint": 0.39210654936461387,
+      "Male": 0.41438916141088533,
+      "Sex Not Available": 0.41562009419152274
+    },
+    "fpr_fnr_by_group": {
+      "FPR": {
+        "Female": 0.3509424603174603,
+        "Joint": 0.3353510895883777,
+        "Male": 0.3333333333333333,
+        "Sex Not Available": 0.332605133806663
+      },
+      "FNR": {
+        "Female": 0.3719512195121951,
+        "Joint": 0.3699238578680203,
+        "Male": 0.36347750109217997,
+        "Sex Not Available": 0.3723849372384937
+      }
+    }
+  },
+  "shap_top_features": [
+    {
+      "feature": "co-applicant_credit_type",
+      "importance": 0.3715888865974394
+    },
+    {
+      "feature": "submission_of_application",
+      "importance": 0.34461926216184446
+    },
+    {
+      "feature": "credit_type",
+      "importance": 0.2226631459231206
+    },
+    {
+      "feature": "Neg_ammortization",
+      "importance": 0.17235400257946284
+    },
+    {
+      "feature": "Interest_rate_spread",
+      "importance": 0.14050167830084012
+    },
+    {
+      "feature": "business_or_commercial",
+      "importance": 0.11893423535271717
+    },
+    {
+      "feature": "dtir1",
+      "importance": 0.08545870194247428
+    },
+    {
+      "feature": "lump_sum_payment",
+      "importance": 0.07324892975679388
+    },
+    {
+      "feature": "income",
+      "importance": 0.06314139835215857
+    },
+    {
+      "feature": "loan_type",
+      "importance": 0.06276201813589284
+    }
+  ],
+  "fca_report": "Title: Model Governance Report - Credit Approval Model\n\n1. **Fairness Assessment**\n\nIn the initial analysis (before mitigation), the Equalized Odds Difference (EOD) of 0.2906 indicated a significant disparity between genders, which exceeded the acceptable threshold, resulting in a FAIL status. Following the implemented mitigations, the EOD has significantly decreased to 0.0183, demonstrating a marked improvement and achieving compliance with fairness requirements (PASS status). However, it is essential to continue monitoring this model's performance to ensure that disparities do not re-emerge.\n\n2. **Key Risk Drivers**\n\nThe top five SHAP drivers for our credit approval model have been identified as follows:\n\n1. \"co-applicant_credit_type\" - featuring prominently with an importance of 0.37, demonstrating a significant impact on the credit approval decision.\n2. \"submission_of_application\" - carrying a weight of 0.34, implying that the timeliness and completeness of applications are crucial factors in the credit approval process.\n3. \"credit_type\" - with an importance of 0.22, suggesting that the type of credit applied for plays a substantial role in the credit decision-making process.\n4. \"Neg_ammortization\" - contributing 0.17 to the final decision, emphasizing the significance of negative amortization in assessing creditworthiness.\n5. \"Interest_rate_spread\" - carrying an importance of 0.14, indicating that the difference between the interest rate charged and the market rate influences the credit approval decision.\n\n3. **Recommended Actions**\n\nTo further enhance fairness and mitigate identified risks:\n\na) Continue monitoring the model's performance to ensure ongoing compliance with fairness requirements, particularly focusing on gender disparities.\nb) Evaluate the potential impact of adjusting the weight assigned to the \"co-applicant_credit_type\" feature, considering its significant influence on credit approval decisions.\nc) Explore the possibility of implementing additional controls or safeguards that account for negative amortization and interest rate spreads in the credit approval process.\nd) Continuously educate and train staff on fair lending principles to ensure they are aware of the potential biases associated with each feature, enabling them to make informed decisions and maintain a balanced approach to credit approvals.\ne) Regularly review and update the model's risk drivers to reflect changes in market conditions and customer behavior, ensuring that the model remains accurate and effective in its decision-making process.",
+  "fca_threshold_equalized_odds": 0.1,
+  "fca_pass": true
+}

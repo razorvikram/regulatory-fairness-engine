@@ -1,0 +1,8 @@
+fastapi==0.110.0
+uvicorn==0.29.0
+pandas==2.2.1
+numpy==1.26.4
+scikit-learn==1.4.1
+fairlearn==0.10.0
+shap==0.44.1
+requests==2.31.0
